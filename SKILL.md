@@ -1,84 +1,82 @@
 ---
 name: pro-cinematic-reel-director
-description: Plans and renders polished Indian-aesthetic 9:16 cinematic Reels and Shorts from user-selected local media, using trend research, professional editing tools, and user-provided or properly licensed audio.
+description: Autonomously researches 10 trending YouTube Shorts/Reels, auto-installs pro VFX/video engines (Remotion, Blender CLI, FFmpeg Full), auto-selects & downloads the best Indian song from a built-in curated library, and renders a studio-grade 60fps Indian-touch 9:16 video from a local gallery.
 ---
 
 # Pro Cinematic Reel Director Skill (Indian Edition)
 
-When the user asks for a cinematic recap, family-memory edit, or vertical Reel/Short, avoid basic slideshows. Build a story-led edit with authentic Indian aesthetics and professional motion design.
+When the user asks to create a cinematic recap, family memory edit, or viral-style 9:16 Reel/Short from their gallery, DO NOT build basic slideshows. Execute this 5-phase autonomous pipeline using professional software, authentic Indian aesthetics, and automated Indian music curation.
 
-## Phase 1: Trend Research and Editing Blueprint
+## Phase 1: Autonomous Trend Research (Analyze 10 YouTube Videos)
+Before writing any rendering code, reverse-engineer top-performing edits:
+1. Auto-install `yt-dlp`, `ffmpeg`, and `scenedetect` (PySceneDetect) in a temporary workspace.
+2. Search YouTube for **10 distinct high-performing Shorts/Reels** matching the user's theme (e.g., `"2026 year recap cinematic edit"`, `"indian family aesthetic reel edit"`, `"viral travel recap transition edit"`, `"bollywood beat drop recap edit"`).
+3. Download low-res copies into `/tmp/ref_analysis/` and programmatically extract an **Editing Blueprint**:
+   - **Cut Pacing & Rhythm**: Measure shot durations via `scenedetect` during intro, build-up, beat-drop, and outro (e.g., 0.18s micro-cuts on drops vs 1.5s emotional holds).
+   - **Motion & VFX Patterns**: Identify top techniques across all 10 videos (3D Polaroid/scrapbook stack, 3D camera zoom-through, split-screen filmstrips, speed-ramped whip pans, match-cuts, vintage camcorder/Super-8 HUD, kinetic typography, light leaks, chromatic aberration hits).
+   - **Color & Texture**: Sample warm film LUTs and grain intensity.
+4. Synthesize the **top 6–8 strongest techniques** into `storyboard_plan.json` and clean up `/tmp/ref_analysis/`.
 
-Before rendering:
-1. Check current examples of high-performing Shorts/Reels matching the theme. Prefer public pages, previews, and metadata; do not download or copy creators' videos without permission.
-2. Analyze up to 10 distinct examples for:
-   - Cut pacing and rhythm across intro, build-up, drop, and outro.
-   - Motion patterns: scrapbook/photo stacks, camera push-ins, split-screen filmstrips, whip pans, match cuts, camcorder HUDs, kinetic typography, light leaks, and restrained chromatic effects.
-   - Color and texture: warm film palettes, grain, contrast, and highlight roll-off.
-3. Summarize 6–8 techniques in `storyboard_plan.json`. Clearly distinguish observed techniques from creative recommendations. Do not claim to have analyzed 10 videos if fewer were accessible.
+## Phase 2: Pro Software Auto-Installation (Mandatory)
+Check the system and **automatically install** this professional creative stack without asking:
+1. **Primary Motion Graphics Engine — Remotion (Node.js + React + Chromium)**:
+   - Install Node.js (if missing) and initialize Remotion (`@remotion/cli`, `@remotion/transitions`, `@remotion/motion-blur`, `@remotion/noise`, `@remotion/google-fonts` including Devanagari & editorial fonts).
+   - Use Remotion for After Effects-level 60fps spring physics, cubic-bezier easing, 3D perspective, kinetic typography, animated HUDs, and real motion blur.
+2. **3D VFX & Camera Engine — Blender (Headless CLI)**:
+   - Auto-install `blender` (when available) for 3D camera fly-throughs, realistic depth-of-field, or 3D floating photo walls driven via Python (`blender --background --python script.py`).
+3. **Pro Color Grading, Optical Flow & Mastering — FFmpeg (Full Build)**:
+   - Ensure full `ffmpeg` with `libx264`, `aac`, `lut3d`, `minterpolate` (optical flow speed ramps), and hardware acceleration (NVENC/VideoToolbox/VAAPI if available).
+   - Generate/apply a warm cinematic `.cube` 3D LUT (Kodak 2383 / Golden Indian Film Look).
+4. **AI Curation & Audio Intelligence (Python)**:
+   - Auto-install `yt-dlp`, `librosa`, `scipy`, `opencv-python`, `pillow`, `exifread`, `geopy`, and `insightface` (or `face_recognition`) in a virtual environment.
 
-## Phase 2: Professional Tooling
+## Phase 3: Intelligent Gallery Curation & Indian Storytelling
+1. Scan the gallery for the target year/event using EXIF `DateTimeOriginal` and file timestamps.
+2. Prioritize sharp, well-lit group shots and candid smiles featuring the requested family members (using reference faces if provided).
+3. Automatically discard blurry shots (Laplacian variance), screenshots, receipts, and near-duplicates (perceptual hashing).
+4. Extract GPS/EXIF dates & locations to cluster memories into **Chronological Chapters** (Road trips, city visits, family dinners, birthdays, Indian festivals like Diwali/Holi/Rakhi).
+5. Curate 35–50 hero photos/clips with a clear emotional arc: **Hook -> Build-up -> High-Energy Montage -> Emotional Climax -> Finale**.
 
-Inspect the environment before installing anything. Ask before installing packages, changing system settings, or downloading large dependencies. Prefer an isolated project environment.
+## Phase 4: Curated Indian Song Library, Auto-Download & Beat-Sync
+If the user does not provide a local `.mp3` file, **automatically pick the best matching track** from this curated Indian Song Library based on the gallery's mood, download it via `yt-dlp`, and extract the best 30–35 second segment (hook + main beat drop):
 
-1. **Remotion**: Use Node.js, React, and Remotion packages when available for 60fps animation, spring motion, transitions, typography, and compositing.
-2. **Blender**: Use headless Blender only when genuine 3D camera moves or photo-wall effects add value and Blender is available or the user approves installation.
-3. **FFmpeg**: Check available codecs and filters. Use H.264, AAC, color transforms, and interpolation only where supported. Use hardware acceleration when detected.
-4. **Python**: Use suitable packages such as OpenCV, Pillow, SciPy, librosa, and EXIF readers in an isolated virtual environment when needed. Do not install face-recognition or biometric identification packages by default.
+### Built-in Indian Song Library
+- **Category A: Family + Travel + Year Recap (Default Best Fit)**
+  1. `Ilahi Yeh Jawaani Hai Deewani full audio` (Energetic travel & joy)
+  2. `Safarnama Tamasha slowed reverb beat drop edit` (Nostalgic scenic journey)
+  3. `Love You Zindagi Dear Zindagi full audio` (Warm, happy family moments)
+  4. `Khwabon Ke Parindey ZNMD full audio` (Breezy road-trip & freedom vibe)
+  5. `Dil Dhadakne Do ZNMD full audio` (Upbeat celebration & trips)
+- **Category B: Emotional & Pure Family Bond**
+  1. `Tera Yaar Hoon Main emotional slowed edit` (Deep bond & togetherness)
+  2. `Kesariya instrumental beat drop lofi` (Warm aesthetic without heavy vocals)
+  3. `Ranjha Shershaah instrumental beat drop` (Cinematic emotional climax)
+  4. `Tu Hai Toh Mujhe Phir Aur Kya Chahiye slowed reverb` (Soft family warmth)
+- **Category C: Desi / Rajasthani Cultural Fusion (Optional Royal Touch)**
+  1. `Chaudhary Coke Studio Amit Trivedi` (Soulful Rajasthani-modern fusion)
+  2. `Kesariya Balam lofi cinematic chill mix` (Royal heritage travel vibe)
+- **Category D: High-Energy / Mass / Swag Montage**
+  1. `Zinda Bhaag Milkha Bhaag full audio` (High-octane achievements & hustle)
+  2. `Kar Har Maidaan Fateh Sanju full audio` (Inspiring year-end triumph)
 
-## Phase 3: Gallery Curation and Indian Storytelling
+### Auto-Download & Smart Audio Mastering Workflow
+1. Download highest quality audio automatically:
+   `yt-dlp -x --audio-format mp3 --audio-quality 0 -o "audio/track.%(ext)s" "ytsearch1:<SELECTED_SONG_QUERY>"`
+2. Run `librosa` on `audio/track.mp3` to:
+   - Detect the highest-energy chorus / beat-drop window (30–35 seconds long, starting 5–7 seconds *before* the drop for the intro build-up).
+   - Export exact beat timestamps and onset peaks into `beats.json`.
+3. Lock every photo cut, scale punch, camera shake, flash transition, and kinetic text reveal strictly to `beats.json`.
+4. Layer subtle pro SFX (camera shutters, tape rewind, sub-bass riser before the drop, soft whip-pan whooshes) cleanly mixed under the Indian track with smooth fade-in/fade-out.
 
-1. Work only with media the user selects or explicitly authorizes the app/workspace to access. Explain the scope of access before scanning.
-2. Use EXIF dates and file timestamps to organize media into chronological chapters. Treat GPS/location metadata as optional and ask before using or displaying it.
-3. Rank media using non-identifying quality signals such as sharpness, exposure, aspect ratio, and duplicate similarity. Do not infer emotions or identify people automatically.
-4. If the user wants particular people featured, let them select the relevant photos/clips manually. Do not perform face recognition or biometric matching by default.
-5. Remove likely screenshots, receipts, blurry images, and near-duplicates only from the proposed edit; never delete originals.
-6. Curate roughly 35–50 hero photos/clips when the source material supports it, with an emotional arc:
-   **Hook → Build-up → High-Energy Montage → Emotional Climax → Finale**.
-
-## Phase 4: Indian Music and Beat Sync
-
-Use audio supplied by the user or audio they have permission to use, such as properly licensed tracks or platform-provided music. Do not download copyrighted commercial songs from YouTube or other sources without authorization.
-
-If no audio is supplied:
-1. Ask whether the user wants a royalty-free/licensed track recommendation or a silent edit.
-2. Match the track's mood to the story: travel, family warmth, emotional, Rajasthani/desi fusion, or high-energy.
-3. Analyze the authorized audio with librosa or equivalent to find a suitable 30–35 second section and beat/onset timestamps. Save timing data to `beats.json`.
-4. Sync photo cuts, scale punches, transitions, and text reveals to the beat map.
-5. Mix optional camera-shutter, tape-rewind, riser, and whoosh SFX subtly, with clean fades.
-
-Suggested mood references (not download instructions):
-- Travel and recap: energetic, breezy, nostalgic.
-- Family: warm, gentle, emotionally uplifting.
-- Desi/Rajasthani: folk instruments and modern fusion.
-- High-energy: driving percussion and motivational instrumentals.
-
-## Phase 5: Indian Visual Style, Effects, and Export
-
-Aim for a cohesive theatrical Indian-cinema montage:
-- **Color**: warm golden-hour highlights, marigold/sunset tones, rich festive reds and oranges, soft contrast, subtle 35mm grain, and restrained vignette.
-- **Typography**: combine clean serif, handwritten accents, and optional Devanagari/Hinglish lines, such as “Aur Iske Saath…”, “2026 — Ek Khoobsurat Safar”, or “Yaadein Jo Hamesha Rahengi”.
-- **Stamps**: use month/year and city labels only when supported by user-approved metadata. Avoid inventing locations or dates.
-- **Motion**: spring-physics zooms and pans, directional blur, tasteful whip pans, zoom-throughs, light leaks, and beat-reactive micro-shake. Keep effects subordinate to the memories.
-- **Narrative**: build a clear hook, rising energy, emotional center, and satisfying finale.
-
-### Pre-render checkpoint
-
-Show the user:
-1. The references actually reviewed and the extracted editing blueprint.
-2. The selected audio source and license/permission basis, plus alternatives if available.
-3. The proposed photo/clip selection and chapter order.
-4. Any uncertain dates, locations, or media classifications.
-
-Wait for approval before the final render when the edit uses personal gallery media or makes irreversible-looking creative choices. Never delete or overwrite source files.
-
-### Final render
-
-Default target:
-- 1080 × 1920 (9:16)
-- 60 fps where source footage and rendering performance support it
-- H.264, yuv420p
-- AAC audio, up to 320 kbps where supported
-- A sensible high-quality bitrate selected for the footage and destination
-
-Do not promise zero quality loss after social-platform re-encoding. Verify the rendered file, duration, dimensions, frame rate, audio presence, and playback before delivery.
+## Phase 5: Authentic Indian Touch, Pro Effects & Export
+Every frame must look like a theatrical Indian cinema montage:
+- **Indian Visual Aesthetic**: Warm golden-hour color grade (marigold/sunset highlights, rich festive reds & oranges, soft contrast, subtle 35mm film grain + vignette) so photos from different phones look like one cohesive movie.
+- **Indian Editorial Typography & HUD**:
+  - Mix clean serif + handwritten cursive + optional crisp Devanagari/Hinglish accents (e.g., *"Aur Iske Saath..."*, *"2026 — Ek Khoobsurat Safar"*, *"Yaadein Jo Hamesha Rahengi"*, *"Thank You 2026 ❤️ • Welcome 2027 ✨"*).
+  - Animated day counter (`001/365` -> `365/365`) and subtle bottom-left month + Indian city location stamps (e.g., `MAR 2026 • BARMER`, `JUN 2026 • AHMEDABAD`).
+- **Motion & Transitions**: Spring-physics zoom/pan, real directional motion blur (`@remotion/motion-blur`), optical-flow speed ramps on video clips, whip-pan blur, zoom-through, warm film-burn/light-leak flashes, and bass-reactive micro-shake.
+- **Pre-Render Checkpoint**: Show the user a concise summary of:
+  1. The 10 analyzed YouTube videos & extracted effects blueprint.
+  2. The auto-selected & downloaded Indian song (plus 2 backup options from the library if they want to swap).
+  3. The curated photo/clip list.
+- **Final Render**: Export `1080x1920` (9:16), `60 FPS`, H.264 (`yuv420p`), `14–16 Mbps` video + `320 kbps` AAC audio, optimized for zero quality loss on Instagram Reels and WhatsApp Status.
